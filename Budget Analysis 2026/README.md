@@ -1,6 +1,6 @@
 # **📊 Indian Union Budget 2026-27: AI & Sentiment Analysis**
 
-> **An Industrial-Grade NLP & Generative AI Project** analyzing the authentic Indian Union Budget Speech to extract underlying themes, sentiments, and sector-wise allocations.
+> **An NLP and Generative AI project** analysing the authentic Indian Union Budget Speech to extract underlying themes, sentiments, and sector-wise allocations.
 
 ![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python)
 ![NLP](https://img.shields.io/badge/NLP-NLTK%20%7C%20TextBlob-orange?style=for-the-badge)
