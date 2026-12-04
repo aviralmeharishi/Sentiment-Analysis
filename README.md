@@ -17,7 +17,7 @@
 
 ## 🔭 Seven years at a glance
 
-<p align="center"><img src="assets/sector_heatmap.png" alt="Sector mentions per 10,000 words in each budget speech" width="900"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sector_heatmap_dark.png"><img src="assets/sector_heatmap.png" alt="Sector mentions per 10,000 words in each budget speech" width="900"></picture></p>
 
 Each budget leans on different sectors, and the pattern follows the story of those years:
 
@@ -32,7 +32,7 @@ Each budget leans on different sectors, and the pattern follows the story of tho
 
 ## 🎭 Tone
 
-<p align="center"><img src="assets/tone_by_year.png" alt="Average TextBlob polarity per budget speech" width="750"></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tone_by_year_dark.png"><img src="assets/tone_by_year.png" alt="Average TextBlob polarity per budget speech" width="750"></picture></p>
 
 Every speech is **mildly positive** (polarity between +0.03 and +0.06 on a −1 to +1 scale), which is what you'd expect from a policy speech. In three years the **second half is significantly flatter** than the first (t-test, p < 0.05). Part A of the speech sells the vision, and Part B reads out tax clauses.
 
