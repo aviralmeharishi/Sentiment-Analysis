@@ -1,6 +1,6 @@
 # 📊 Indian Union Budget: AI & Sentiment Analysis
 
-An industrial-grade Natural Language Processing and Generative AI pipeline analyzing authentic Parliamentary transcripts to decode national economic priorities, policy sentiment, and fiscal models.
+An NLP and Generative AI project analysing authentic Parliamentary transcripts to decode national economic priorities, policy sentiment, and fiscal models.
 
 `Python 3.10+` · `NLTK & TextBlob` · `Ollama (Local SLMs)` · `Google Gemini 3.5` · `SciPy T-Test` · 
 
@@ -50,7 +50,7 @@ This project bypasses secondary interpretations by deploying an **end-to-end dat
 * **Financial Domain Normalization:** Custom stopword engine removing parliamentary boilerplate and currency markers (`crore`, `lakh`, `rupees`, `hon'ble`, `speaker`) to isolate substantive policy themes.
 * **Thematic Text Mining:** WordClouds, frequency rankings, and bigram co-occurrence networks mapping the administration's lexical emphasis.
 * **10-Sector Focus Matrix:** Automated keyword tracking across critical national verticals including *Agriculture, Health, Education, Railways, Technology & AI, Defence, Nari Shakti, Youth, MSME, and Infrastructure*.
-* **Empirical Tone Trajectory:** Continuous sentiment tracking across 400+ paragraphs using TextBlob polarity metrics.
+* **Empirical Tone Trajectory:** Sentiment tracked paragraph by paragraph through the whole speech, using TextBlob polarity.
 * **Hypothesis Testing (Two-Sample T-Test):** Rigorous statistical validation (`scipy.stats`) proving significant tone divergence ($p < 0.05$) between Part-A (Vision & Outlays) and Part-B (Taxation & Statutory Measures).
 * **Multi-LLM Policy Extraction:** Few-shot prompt engineering benchmarking both local open models (via Ollama) and cloud inference (Gemini 3.5 Flash) to generate verified revenue and expenditure tables.
 
