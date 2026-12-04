@@ -1,8 +1,8 @@
 <div align="center">
 
-# 📊 Union Budget 2021-22: NLP Analysis
+# 📊 Union Budget 2021-22: NLP & LLM Analysis
 
-**The first budget after COVID-19, read with NLP: top words, sector focus, tone across the speech, and summaries from 4 LLMs.**
+**Speech delivered by Finance Minister Nirmala Sitharaman on 1 February 2021: the first budget after the COVID-19 pandemic.**
 
 </div>
 
@@ -10,26 +10,33 @@
 
 ## 🧾 The source
 
-The official speech PDF, `Budget_Speech_2021-22.pdf` (65 pages), delivered by Finance Minister Nirmala Sitharaman on 1 February 2021. The notebook downloads it from [indiabudget.gov.in](https://www.indiabudget.gov.in/).
+[`Budget_Speech_2021-22.pdf`](Budget_Speech_2021-22.pdf), the official speech from [indiabudget.gov.in](https://www.indiabudget.gov.in/). It is about 16,109 words after cleaning. The notebook downloads it, so you don't have to.
+
+## ✨ What the analysis found
+
+**Most frequent words:** tax, infrastructure, duty, income, customs.
+
+**Sector focus** (mentions per 10,000 words, whole-word matches): **Infrastructure** (48), **Education & Skills** (30), **Agriculture/Farmers** (29) lead, while Women / Nari Shakti (4), Defence & Security (2) get the least attention. For the comparison across all seven years, see the [main README](../README.md).
+
+**Tone:**
+
+Run the notebook to produce the paragraph-by-paragraph tone chart and the t-test.
 
 ## 🛠️ What the notebook does
 
-1. **Extracts** the text from the PDF with `pypdf`.
-2. **Cleans** it: lowercase, no punctuation or digits, NLTK stopwords plus budget filler words (crore, lakh, per cent and so on).
-3. **Word cloud, top words and top word pairs.**
-4. **Sector focus:** counts mentions of 10 sectors (agriculture, health, infrastructure, technology and others), matching whole words only.
-5. **Tone:** gives each paragraph a TextBlob polarity score, plots the trend through the speech, and runs a t-test comparing the first half with the second.
-6. **LLM summaries:** asks Phi-3, Llama 3.1 and Qwen2 (running locally through Ollama) and Gemini to summarise the sector announcements, revenue and spending.
+1. Extracts the text (`pypdf` / `python-docx`) and cleans it: lowercase, no punctuation or digits, NLTK stopwords plus budget filler words.
+2. Builds a word cloud and finds the top words and word pairs.
+3. Counts mentions of 10 sectors.
+4. Gives each paragraph a TextBlob polarity score, plots the trend, and runs a t-test comparing the first half with the second.
+5. Asks Phi-3, Llama 3.1 and Qwen2 (locally through Ollama) and Gemini for a structured summary.
 
-## ✨ A first look
-
-The most frequent words after cleaning are **tax, infrastructure, duty, income and customs**. That fits a speech that paired a big push on capital spending with a long list of customs-duty changes.
-
-> [!NOTE]
-> Run the notebook to produce the charts, sentiment scores and LLM summaries. You'll need [Ollama](https://ollama.com) with `phi3`, `llama3.1` and `qwen2` pulled, and a `GEMINI_API_KEY` in a `.env` file for the Gemini part.
+## 🚀 Run it
 
 ```bash
-pip install pandas numpy matplotlib seaborn nltk textblob wordcloud scipy pypdf requests ollama google-genai python-dotenv
+pip install pandas numpy matplotlib seaborn nltk textblob wordcloud scipy pypdf python-docx requests ollama google-genai python-dotenv
+ollama pull phi3 llama3.1 qwen2
 ```
+
+Put `GEMINI_API_KEY=...` in a `.env` file (it's git-ignored), then run [`Budget Analysis 2021-22.ipynb`](Budget%20Analysis%202021-22.ipynb).
 
 See [Disclaimer.md](Disclaimer.md).

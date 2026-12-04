@@ -1,97 +1,50 @@
-# 📊 Indian Union Budget: AI & Sentiment Analysis
+<div align="center">
 
-An NLP and Generative AI project analysing authentic Parliamentary transcripts to decode national economic priorities, policy sentiment, and fiscal models.
+# 📊 Union Budget 2025-26: NLP & LLM Analysis
 
-`Python 3.10+` · `NLTK & TextBlob` · `Ollama (Local SLMs)` · `Google Gemini 3.5` · `SciPy T-Test` · 
+**Speech delivered by Finance Minister Nirmala Sitharaman on 1 February 2025: the budget that framed agriculture, MSMEs, investment and exports as four "engines" of growth.**
 
----
-
-## 📖 Executive Summary
-
-The **Union Budget of India** is the most consequential economic event of the fiscal year. While financial news cycles often condense the announcement into brief soundbites, the authentic 35-to-40 page address delivered by the Hon'ble Finance Minister contains the foundational blueprint for India's macroeconomic trajectory.
-
-This project bypasses secondary interpretations by deploying an **end-to-end data science and text-mining pipeline** directly on verbatim Parliamentary transcripts. Through paragraph-level sentiment modeling, statistical hypothesis testing, and multi-LLM comparative synthesis, unstructured legislative text is transformed into empirical economic intelligence.
+</div>
 
 ---
 
-## 🏗️ Architecture & Pipeline
+## 🧾 The source
 
-```text
-  Authentic Parliamentary Speech (.docx / .pdf)
-                       │
-                       ▼
-         Text Preprocessing & Normalization
-         (Regex Tokenization · Financial Stopwords)
-                       │
-        ┌──────────────┴──────────────┐
-        ▼                             ▼
-   Thematic EDA             Sentiment Trajectory
-  • High-Frequency Vocab     • Paragraph Polarity Scoring
-  • Bigram Collocations      • Two-Sample T-Test (Part A vs B)
-  • 10-Sector Focus Matrix
-        │                             │
-        └──────────────┬──────────────┘
-                       │
-                       ▼
-           Multi-LLM Policy Synthesis
-         • Local SLMs: Phi-3, Llama 3.1, Qwen 2
-         • Cloud API: Google Gemini 3.5 Flash
-                       │
-                       ▼
-     Structured Accounting Breakdown (Markdown)
-   [Sector Allocations · Rupee Inflows · Rupee Outflows]
+[`Budget_Speech_2025-26.pdf`](Budget_Speech_2025-26.pdf), the official speech from [indiabudget.gov.in](https://www.indiabudget.gov.in/). It is about 13,318 words after cleaning. The notebook downloads it, so you don't have to.
+
+## ✨ What the analysis found
+
+**Most frequent words:** tax, section, proposed, provide, tariff, scheme.
+
+**Sector focus** (mentions per 10,000 words, whole-word matches): **Agriculture/Farmers** (41), **Startups & MSME** (32), **Technology & AI** (24) lead, while Railways & Transport (4), Defence & Security (1) get the least attention. For the comparison across all seven years, see the [main README](../README.md).
+
+**Tone:**
+
+| Measure | Value |
+|---|---|
+| Average polarity (−1 to +1) | **+0.039** (mildly positive) |
+| First half vs second half | +0.051 vs +0.028 |
+| t-test | t = 2.9134, p = 0.0036 |
+
+The second half is **significantly flatter** (p < 0.05). Part A sells the vision, and Part B reads out tax clauses.
+
+📄 **LLM summary of sector announcements, revenue and spending:** [Summary.md](Summary.md)
+
+## 🛠️ What the notebook does
+
+1. Extracts the text (`pypdf` / `python-docx`) and cleans it: lowercase, no punctuation or digits, NLTK stopwords plus budget filler words.
+2. Builds a word cloud and finds the top words and word pairs.
+3. Counts mentions of 10 sectors.
+4. Gives each paragraph a TextBlob polarity score, plots the trend, and runs a t-test comparing the first half with the second.
+5. Asks Phi-3, Llama 3.1 and Qwen2 (locally through Ollama) and Gemini for a structured summary.
+
+## 🚀 Run it
+
+```bash
+pip install pandas numpy matplotlib seaborn nltk textblob wordcloud scipy pypdf python-docx requests ollama google-genai python-dotenv
+ollama pull phi3 llama3.1 qwen2
 ```
 
----
+Put `GEMINI_API_KEY=...` in a `.env` file (it's git-ignored), then run [`BudgetAnalysis - 2025-26.ipynb`](BudgetAnalysis%20-%202025-26.ipynb).
 
-## ✨ Core Highlights
-
-* **Automated Data Retrieval:** Direct programmatic extraction of authentic parliamentary speeches from the official `indiabudget.gov.in` portal.
-* **Financial Domain Normalization:** Custom stopword engine removing parliamentary boilerplate and currency markers (`crore`, `lakh`, `rupees`, `hon'ble`, `speaker`) to isolate substantive policy themes.
-* **Thematic Text Mining:** WordClouds, frequency rankings, and bigram co-occurrence networks mapping the administration's lexical emphasis.
-* **10-Sector Focus Matrix:** Automated keyword tracking across critical national verticals including *Agriculture, Health, Education, Railways, Technology & AI, Defence, Nari Shakti, Youth, MSME, and Infrastructure*.
-* **Empirical Tone Trajectory:** Sentiment tracked paragraph by paragraph through the whole speech, using TextBlob polarity.
-* **Hypothesis Testing (Two-Sample T-Test):** Rigorous statistical validation (`scipy.stats`) proving significant tone divergence ($p < 0.05$) between Part-A (Vision & Outlays) and Part-B (Taxation & Statutory Measures).
-* **Multi-LLM Policy Extraction:** Few-shot prompt engineering benchmarking both local open models (via Ollama) and cloud inference (Gemini 3.5 Flash) to generate verified revenue and expenditure tables.
-
----
-
-## 🛠️ Stack & Dependencies
-
-| Domain | Technologies |
-| :--- | :--- |
-| **Document Ingestion** | `requests`, `python-docx`, `pypdf` |
-| **Data & Numerics** | `pandas`, `numpy` |
-| **Natural Language Processing** | `nltk`, `textblob`, `collections` |
-| **Statistical Inference** | `scipy.stats` (Two-sample $t$-test) |
-| **Visualization** | `matplotlib`, `seaborn`, `wordcloud` |
-| **Generative AI** | `ollama` (Local: `llama3.1`, `phi3`, `qwen2`), `google-genai` (`gemini-3.5-flash`) |
-| **Configuration** | `python-dotenv` |
-
----
-
-## 📂 Repository Layout
-
-```text
-📦 budget-ai-analysis
- ┣ 📜 BudgetAnalysis.ipynb     # Interactive Jupyter Notebook with full pipeline
- ┣ 📜 requirements.txt         # Pinned production dependencies
- ┣ 📜 Budget_Speech.docx       # Authentic Parliamentary speech transcript
- ┣ 📜 Summary.md               # Synthesized economic highlights & tables
- ┗ 📜 README.md                # Technical documentation
- ┗ 📜 Disclaimer.md           
-```
-
-## 🏛️ Data Sourcing & Attribution
-
-All primary text analyzed in this repository originates directly from public domain records published by the **Ministry of Finance, Government of India**:
-
-* **Official Portal:** [India Budget Portal](https://www.indiabudget.gov.in/)
-* **Speeches Archive:** [Parliamentary Speeches Archive](https://www.indiabudget.gov.in/bspeech.php)
-
----
-
-## ⚖️ Disclaimer
-
-* **Academic Use Only:** This analysis is developed solely for educational and research benchmarking. It does not constitute financial, investment, legal, or tax advice.
-* **Source of Truth:** In the event of interpretive discrepancies, official publications tabled in Parliament and released by the Ministry of Finance, Government of India remain the sole authoritative authority.
+See [Disclaimer.md](Disclaimer.md).

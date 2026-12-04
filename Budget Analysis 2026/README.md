@@ -1,53 +1,50 @@
-# **📊 Indian Union Budget 2026-27: AI & Sentiment Analysis**
+<div align="center">
 
-> **An NLP and Generative AI project** analysing the authentic Indian Union Budget Speech to extract underlying themes, sentiments, and sector-wise allocations.
+# 📊 Union Budget 2026-27: NLP & LLM Analysis
 
-![Python](https://img.shields.io/badge/Python-3.8%2B-blue?style=for-the-badge&logo=python)
-![NLP](https://img.shields.io/badge/NLP-NLTK%20%7C%20TextBlob-orange?style=for-the-badge)
-![GenAI](https://img.shields.io/badge/GenAI-Ollama%20%7C%20Gemini-brightgreen?style=for-the-badge)
-![Stats](https://img.shields.io/badge/Stats-SciPy-yellow?style=for-the-badge)
+**Speech delivered by Finance Minister Nirmala Sitharaman on 1 February 2026: the latest budget in this series.**
 
+</div>
 
 ---
 
-## 📖 Overview
-The Union Budget of India is the most highly anticipated economic event of the year. This project bypasses media interpretations and leverages **Natural Language Processing (NLP)** and **Large Language Models (LLMs)** to analyze the raw, authentic Parliamentary text directly from the official government portal.
+## 🧾 The source
 
-It systematically processes the speech to identify emotional trajectories (Sentiment Analysis), most emphasized sectors (Thematic EDA), and utilizes both **local and cloud-based LLMs** for a precise breakdown of Government Revenue and Expenditure.
+[`Budget_Speech_2026-27.docx`](Budget_Speech_2026-27.docx), the official speech from [indiabudget.gov.in](https://www.indiabudget.gov.in/). It is about 12,469 words after cleaning. The notebook downloads it, so you don't have to.
 
----
+## ✨ What the analysis found
 
-## ✨ Key Features
-- **🌍 Automated Ingestion:** Live extraction of the authentic `.docx` speech from the official `indiabudget.gov.in` portal.
-- **🧹 Text Preprocessing:** Custom stopword removal (filtering financial terms like 'crore', 'lakhs'), tokenization, and text normalization using NLTK.
-- **📈 Exploratory Data Analysis (EDA):** WordClouds, N-gram frequency analysis, and custom sector-focus mapping (Agriculture, Defence, Tech, etc.) visualized via Seaborn and Matplotlib.
-- **🧠 Statistical Sentiment Analysis:** Polarity tracking across the document utilizing TextBlob, strictly validated by an **Independent T-Test** to map tone shifts between the first and second half of the speech.
-- **🤖 Multi-LLM Deep Dive:** Advanced prompt engineering evaluated via:
-  - **Local LLMs (Ollama):** Phi-3, Llama 3.1, Qwen 2
-  - **Cloud APIs:** Google Gemini 3.5 Flash
-  - Generates structured Markdown tables for *Sector-Wise Allocations*, *Revenue Model ("Rupee Comes From")*, and *Expenditure Model ("Rupee Goes To")*.
+**Most frequent words:** proposed, tax, propose, income, india, provide.
 
----
+**Sector focus** (mentions per 10,000 words, whole-word matches): **Technology & AI** (37), **Youth & Employment** (23), **Startups & MSME** (22) lead, while Defence & Security (4), Railways & Transport (3) get the least attention. For the comparison across all seven years, see the [main README](../README.md).
 
-## 🛠️ Tech Stack & Libraries
+**Tone:**
 
-| Category | Tools & Libraries |
-| --- | --- |
-| **Data Gathering** | `requests`, `python-docx` |
-| **Data Manipulation & Stats** | `pandas`, `numpy`, `scipy` |
-| **Natural Language Processing** | `nltk`, `textblob` |
-| **Visualizations** | `matplotlib`, `seaborn`, `wordcloud` |
-| **Generative AI** | `ollama` (Local), `google-genai` (Cloud) |
-| **Environment & Config** | `python-dotenv` |
+| Measure | Value |
+|---|---|
+| Average polarity (−1 to +1) | **+0.057** (mildly positive) |
+| First half vs second half | +0.070 vs +0.045 |
+| t-test | t = 1.7271, p = 0.0849 |
 
----
+There's **no significant difference** between the two halves (p > 0.05). The tone stays steady through the speech.
 
-## 📂 Project Structure
-```text
-📦 budget-ai-analysis
- ┣ 📜 BudgetAnalysis.ipynb     # Main Jupyter Notebook containing full pipeline
- ┣ 📜 requirements.txt         # Project dependencies
- ┣ 📜 Budget_Speech.docx       # Exclusive Speech of FM Nirmala Sitaraman
- ┣ 📜 Summary.md               # Summary of analysis
- ┣ 📜 Disclaimer.md            # Disclaimer regarding this Analysis
- ┣ 📜 README.md                # Project documentation
+📄 **LLM summary of sector announcements, revenue and spending:** [Summary.md](Summary.md)
+
+## 🛠️ What the notebook does
+
+1. Extracts the text (`pypdf` / `python-docx`) and cleans it: lowercase, no punctuation or digits, NLTK stopwords plus budget filler words.
+2. Builds a word cloud and finds the top words and word pairs.
+3. Counts mentions of 10 sectors.
+4. Gives each paragraph a TextBlob polarity score, plots the trend, and runs a t-test comparing the first half with the second.
+5. Asks Phi-3, Llama 3.1 and Qwen2 (locally through Ollama) and Gemini for a structured summary.
+
+## 🚀 Run it
+
+```bash
+pip install pandas numpy matplotlib seaborn nltk textblob wordcloud scipy pypdf python-docx requests ollama google-genai python-dotenv
+ollama pull phi3 llama3.1 qwen2
+```
+
+Put `GEMINI_API_KEY=...` in a `.env` file (it's git-ignored), then run [`BudgetAnalysis.ipynb`](BudgetAnalysis.ipynb).
+
+See [Disclaimer.md](Disclaimer.md).
