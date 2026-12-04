@@ -22,6 +22,8 @@
 
 Run the notebook to produce the paragraph-by-paragraph tone chart and the t-test.
 
+📄 **Summary of sector announcements, revenue and spending:** [Summary.md](Summary.md). This one is written straight from the speech text, so every number can be checked against the PDF.
+
 ## 🛠️ What the notebook does
 
 1. Extracts the text (`pypdf` / `python-docx`) and cleans it: lowercase, no punctuation or digits, NLTK stopwords plus budget filler words.
