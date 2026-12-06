@@ -1,0 +1,16 @@
+pandas
+numpy
+matplotlib
+seaborn
+scipy
+nltk
+textblob
+wordcloud
+pypdf
+python-docx
+requests
+python-dotenv
+google-genai
+groq
+ollama
+jupyter

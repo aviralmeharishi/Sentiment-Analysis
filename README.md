@@ -67,7 +67,7 @@ The same pipeline runs on every year, so the results can be compared directly.
 
 ```bash
 git clone https://github.com/aviralmeharishi/Sentiment-Analysis.git
-pip install pandas numpy matplotlib seaborn nltk textblob wordcloud scipy pypdf python-docx requests ollama google-genai python-dotenv
+pip install -r requirements.txt
 ```
 
 - **Local LLMs:** install [Ollama](https://ollama.com) and run `ollama pull phi3 llama3.1 qwen2`.
