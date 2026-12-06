@@ -1,86 +1,123 @@
 <div align="center">
 
-# 🇮🇳 Union Budget Speeches 2021–2027: NLP & LLM Analysis
+# India's Union Budget, Read by Code
 
-**Seven Indian Union Budget speeches, read by code: word patterns, sector focus, tone through each speech, and summaries from 4 different LLMs.**
-
-![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
-![NLTK](https://img.shields.io/badge/NLTK-154F5B)
-![TextBlob](https://img.shields.io/badge/TextBlob-sentiment-orange)
-![Ollama](https://img.shields.io/badge/Ollama-Phi--3%20·%20Llama%203.1%20·%20Qwen2-black)
-![Gemini](https://img.shields.io/badge/Gemini-8E75B2?logo=googlegemini&logoColor=white)
-![Speeches](https://img.shields.io/badge/speeches-7-success)
+**Seven Union Budget speeches (2021 to 2026) put through NLP and LLMs: what each budget talked about most, how its tone moved, and what AI models made of it.**
 
 </div>
 
 ---
 
-## 🔭 Seven years at a glance
+## First, what is the Union Budget?
+
+Every year on **1 February**, India's Finance Minister stands up in Parliament and presents the government's plan for the next financial year (April to March): how much money it expects to earn, mostly from taxes, and where it plans to spend it, on roads, farmers, health, defence and so on.
+
+The speech that goes with it is long, often more than 12,000 words, and has two parts:
+
+- **Part A:** the big picture: new schemes, plans and sectors the government wants to push.
+- **Part B:** tax changes: income tax slabs, customs duties, rule changes.
+
+Few people read the whole thing. This project lets code read all seven and pulls out what stands out.
+
+## What the project answers
+
+1. **What did each budget talk about most?** Farmers, startups, health, defence...
+2. **Was the tone hopeful, neutral or negative, and did it change during the speech?**
+3. **What do different AI models say are the key announcements?**
+
+---
+
+## Seven years at a glance
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sector_heatmap_dark.png"><img src="assets/sector_heatmap.png" alt="Sector mentions per 10,000 words in each budget speech" width="900"></picture></p>
 
-Each budget leans on different sectors, and the pattern follows the story of those years:
+**How to read it:** each cell counts how often a sector's words appear per 10,000 words of that speech. Darker means the speech talked about it more. Dividing by speech length makes a short speech and a long one comparable.
 
-- 🏗️ **2021-22, the first budget after COVID:** infrastructure (48) and health (26) get their highest scores in all seven years.
-- 💻 **2022-23:** technology and digital peak (**56**) and startups/MSMEs jump to 40, in the year of 5G, the digital rupee and the Digital University.
-- 🗳️ **2024-25 Interim, the pre-election budget:** women (**25**) and youth (**39**) peak, together with farmers (42).
-- 👷 **2024-25 Full:** youth & employment stays high (36), as jobs and skilling became the headline.
-- 🌾 **2025-26:** agriculture is back near the top (**41**).
-- 🏥 **Health keeps fading:** from 26 in 2021-22 to single digits in 2024-25 and 2025-26.
+What stands out, with the context of each year:
 
-*Counts use whole-word matches, normalised per 10,000 words so short and long speeches can be compared.*
+- **2021-22, the first budget after COVID:** infrastructure (48) and health (26) reach their highest scores in the seven years.
+- **2022-23:** technology and digital peaks (56) and startups/MSMEs rise to 40. This was the budget that announced the digital rupee and a Digital University.
+- **2024-25 Interim, the budget before the general election:** women (25) and youth (39) reach their highest scores, along with farmers (42).
+- **2024-25 Full:** youth and employment stays high (36).
+- **2025-26:** agriculture is back near the top (41).
+- **Health** falls from 26 in 2021-22 to single digits in 2024-25 and 2025-26.
 
-## 🎭 Tone
+These are word counts, not money. A sector mentioned often is not necessarily the one that got the most funds.
+
+## Tone
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tone_by_year_dark.png"><img src="assets/tone_by_year.png" alt="Average TextBlob polarity per budget speech" width="750"></picture></p>
 
-Every speech is **mildly positive** (polarity between +0.03 and +0.06 on a −1 to +1 scale), which is what you'd expect from a policy speech. In three years the **second half is significantly flatter** than the first (t-test, p < 0.05). Part A of the speech sells the vision, and Part B reads out tax clauses.
+**How to read it:** each paragraph gets a tone score from −1 (very negative) to +1 (very positive), and the chart shows each speech's average.
 
-## 📂 Years
+- **All seven speeches are mildly positive**, between +0.03 and +0.06. That is normal for a policy speech, which is written to sound confident but stays formal.
+- **In 2023, 2024 (Full) and 2025, the second half is clearly flatter than the first** (t-test, p < 0.01). A likely reason is that the second half is mostly Part B, and tax rules read as neutral text.
+- **The 2024 Interim budget does not show this drop.** Interim budgets usually leave big tax changes for the full budget, which fits the same explanation.
 
-| Budget | Folder | What's inside |
-|---|---|---|
-| 2021-22 | [Budget Analysis 2021](Budget%20Analysis%202021) | notebook + speech PDF |
-| 2022-23 | [Budget Analysis 2022](Budget%20Analysis%202022) | notebook, LLM summary, README |
-| 2023-24 | [Budget Analysis 2023](Budget%20Analysis%202023) | notebook, LLM summary, README |
-| 2024-25 Interim | [Budget Analysis 2024 (Interim)](Budget%20Analysis%202024%20%28Interim%29) | notebook, LLM summary, README |
-| 2024-25 Full | [Budget Analysis 2024](Budget%20Analysis%202024) | notebook, LLM summary, README |
-| 2025-26 | [Budget Analysis 2025](Budget%20Analysis%202025) | notebook, LLM summary, README |
-| 2026-27 | [Budget Analysis 2026](Budget%20Analysis%202026) | notebook, LLM summary, README |
+TextBlob is a simple, word-based tone scorer. It catches the overall mood well but can miss sarcasm or context, so treat the numbers as a rough guide.
 
-## 🛠️ What every notebook does
+## AI summaries
+
+For each speech, three local models (**Phi-3, Llama 3.1, Qwen2** through Ollama) and **Gemini** write a summary of the main announcements, revenue and spending. Each year's `Summary.md` keeps the result. Comparing them shows where the models agree, and where a smaller model drifts or misses points.
+
+---
+
+## Under the hood
 
 ```mermaid
 flowchart LR
     A[Official speech<br/>indiabudget.gov.in] --> B[Extract text<br/>pypdf / python-docx]
-    B --> C[Clean<br/>stopwords + budget filler]
+    B --> C[Clean<br/>stopwords + budget filler words]
     C --> D[Words<br/>word cloud, top words, word pairs]
     C --> E[Sectors<br/>10 sectors, whole-word counts]
     C --> F[Tone<br/>TextBlob per paragraph + t-test]
     B --> G[LLMs<br/>Phi-3 · Llama 3.1 · Qwen2 · Gemini]
-    G --> H[Summary.md<br/>sector announcements, revenue, spending]
+    G --> H[Summary.md]
 ```
 
-The same pipeline runs on every year, so the results can be compared directly.
+| Step | How |
+|---|---|
+| Text | `pypdf` for PDFs, `python-docx` for Word files |
+| Cleaning | NLTK stopwords plus budget filler words ("crore", "lakh", "government", "per cent") |
+| Words | Frequency counts, bigrams, word clouds |
+| Sectors | 10 keyword lists, whole-word regex matches, normalised per 10,000 words |
+| Tone | TextBlob polarity per paragraph; first half vs second half compared with a two-sample t-test |
+| LLMs | Ollama (local) and the Gemini API, same prompt for every model |
 
-## 🚀 Run it
+The same notebook runs on every year, so the results can be compared directly.
+
+## Years
+
+| Budget | Folder |
+|---|---|
+| 2021-22 | [Budget Analysis 2021](Budget%20Analysis%202021) |
+| 2022-23 | [Budget Analysis 2022](Budget%20Analysis%202022) |
+| 2023-24 | [Budget Analysis 2023](Budget%20Analysis%202023) |
+| 2024-25 Interim | [Budget Analysis 2024 (Interim)](Budget%20Analysis%202024%20%28Interim%29) |
+| 2024-25 Full | [Budget Analysis 2024](Budget%20Analysis%202024) |
+| 2025-26 | [Budget Analysis 2025](Budget%20Analysis%202025) |
+| 2026-27 | [Budget Analysis 2026](Budget%20Analysis%202026) |
+
+Each folder has the notebook, the speech and, from 2022 onwards, its own README with that year's findings.
+
+## Run it
 
 ```bash
 git clone https://github.com/aviralmeharishi/Sentiment-Analysis.git
 pip install -r requirements.txt
 ```
 
-- **Local LLMs:** install [Ollama](https://ollama.com) and run `ollama pull phi3 llama3.1 qwen2`.
-- **Gemini:** put `GEMINI_API_KEY=...` in a `.env` file. It's already git-ignored.
-- The NLP parts (words, sectors, tone) work without any LLM.
+- **Local models:** install [Ollama](https://ollama.com), then `ollama pull phi3 llama3.1 qwen2`.
+- **Gemini:** needs an API key in a `.env` file, which is git-ignored.
+- The word, sector and tone parts run without any AI model.
 
 > [!NOTE]
-> The speeches come from the official India Budget portal. The summaries are what the LLMs made of the text, not financial advice. See each year's `Disclaimer.md`.
+> The speeches come from the official India Budget portal. The summaries are what the models made of the text, not financial advice.
 
 ---
 
 <div align="center">
 
-Made by <a href="https://github.com/aviralmeharishi">Aviral Meharishi</a> · More: <a href="https://github.com/aviralmeharishi/eda">EDA</a> · <a href="https://github.com/aviralmeharishi/machine-learning">ML projects</a>
+Made by <a href="https://github.com/aviralmeharishi">Aviral Meharishi</a> · More: <a href="https://github.com/aviralmeharishi/Data-Explorations">Data Explorations</a> · <a href="https://github.com/aviralmeharishi/machine-learning">ML projects</a>
 
 </div>
