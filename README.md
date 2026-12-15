@@ -5,7 +5,7 @@
 **Eight Union Budget speeches (2020 to 2026) put through NLP and LLMs.**
 **What did the Finance Minister talk about most? How did the mood of the speech move? What do AI models think the big announcements were?**
 
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
 ![NLP](https://img.shields.io/badge/NLP-TextBlob%20%C2%B7%20NLTK-ff7b54)
 ![LLMs](https://img.shields.io/badge/LLMs-Gemini%20%C2%B7%20Ollama-4285F4)
 ![Budgets](https://img.shields.io/badge/Budgets-8-2ea043)
@@ -30,7 +30,7 @@ The speech that goes with it is long, often more than 12,000 words, and has two 
 - **Part A:** the big picture: new schemes, plans and sectors the government wants to push.
 - **Part B:** tax changes: income tax slabs, customs duties, rule changes.
 
-Few people read the whole thing. This project lets code read all seven and pulls out what stands out.
+Few people read the whole thing. This project lets code read all eight and pulls out what stands out.
 
 ## What the project answers
 
@@ -59,13 +59,28 @@ These are word counts, not money. A sector mentioned often is not necessarily th
 
 ## Tone
 
-<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tone_by_year_dark.png"><img src="assets/tone_by_year.png" alt="Average TextBlob polarity per budget speech" width="750"></picture></p>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/tone_by_year_dark.png"><img src="assets/tone_by_year.png" alt="Average TextBlob polarity per budget speech" width="800"></picture></p>
 
-**How to read it:** each paragraph gets a tone score from −1 (very negative) to +1 (very positive), and the chart shows each speech's average.
+**How to read it:** every line of the speech gets a tone score from −1 (very negative) to +1 (very positive), and each bar is that speech's average. Orange bars are the years where the second half is significantly cooler than the first.
 
-- **All seven speeches are mildly positive**, between +0.03 and +0.06. That is normal for a policy speech, which is written to sound confident but stays formal.
-- **In 2023, 2024 (Full) and 2025, the second half is clearly flatter than the first** (t-test, p < 0.01). A likely reason is that the second half is mostly Part B, and tax rules read as neutral text.
-- **The 2024 Interim budget does not show this drop.** Interim budgets usually leave big tax changes for the full budget, which fits the same explanation.
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/half_vs_half_dark.png"><img src="assets/half_vs_half.png" alt="First half versus second half tone per budget speech" width="800"></picture></p>
+
+The second chart splits each speech in two. A long orange line means a big drop.
+
+| Budget | Lines scored | Average tone | First half | Second half | Second half cooler? |
+|---|---|---|---|---|---|
+| 2020-21 | 1,906 | +0.034 | 0.050 | 0.017 | Yes (p < 0.001) |
+| 2022-23 | 926 | +0.033 | 0.037 | 0.029 | No (p = 0.42) |
+| 2023-24 | 1,246 | +0.032 | 0.049 | 0.014 | Yes (p < 0.001) |
+| 2024-25 Interim | 567 | +0.055 | 0.050 | 0.060 | No (p = 0.46) |
+| 2024-25 Full | 1,371 | +0.030 | 0.046 | 0.015 | Yes (p < 0.001) |
+| 2025-26 | 1,301 | +0.039 | 0.051 | 0.028 | Yes (p = 0.004) |
+| 2026-27 | 424 | +0.057 | 0.070 | 0.045 | No (p = 0.08) |
+
+- **2021-22 is missing from this table** because its notebook was saved without outputs. Re-run it to fill the gap.
+- **The drop is probably about content, not mood.** The second half is mostly Part B, and tax rules read as neutral text.
+- **The Interim budget does not drop**, which fits the same explanation, since interim budgets leave big tax changes for the full budget.
+- **Lines scored are not comparable across years.** The 2026-27 speech comes as a Word file, so it is split into real paragraphs, while the PDFs are split into lines.
 
 TextBlob is a simple, word-based tone scorer. It catches the overall mood well but can miss sarcasm or context, so treat the numbers as a rough guide.
 
