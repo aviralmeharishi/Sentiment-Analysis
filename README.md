@@ -1,12 +1,25 @@
 <div align="center">
 
-# India's Union Budget, Read by Code
+# 📜 India's Union Budget, Read by Code
 
-**Seven Union Budget speeches (2021 to 2026) put through NLP and LLMs: what each budget talked about most, how its tone moved, and what AI models made of it.**
+**Eight Union Budget speeches (2020 to 2026) put through NLP and LLMs.**
+**What did the Finance Minister talk about most? How did the mood of the speech move? What do AI models think the big announcements were?**
+
+![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
+![NLP](https://img.shields.io/badge/NLP-TextBlob%20%C2%B7%20NLTK-ff7b54)
+![LLMs](https://img.shields.io/badge/LLMs-Gemini%20%C2%B7%20Ollama-4285F4)
+![Budgets](https://img.shields.io/badge/Budgets-8-2ea043)
 
 </div>
 
 ---
+
+## ⚡ The short version
+
+- 😐 **Every budget speech is mildly positive** (average tone between +0.03 and +0.06), written to sound confident but stay formal.
+- 📉 **In 4 of the 7 speeches with tone results, the second half is clearly cooler than the first**, and the cause looks like Part B: tax rules read as neutral text.
+- 🗳️ **The election-year Interim budget of 2024 is the one that does not cool down**, because it leaves the big tax changes for the full budget.
+- 🤖 **Four AI models summarised each speech**, so you can see where they agree and where the smaller ones drift.
 
 ## First, what is the Union Budget?
 
