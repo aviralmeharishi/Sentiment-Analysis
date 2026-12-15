@@ -133,12 +133,20 @@ Each folder has the notebook, the speech and its own README with that year's fin
 
 ```bash
 git clone https://github.com/aviralmeharishi/Sentiment-Analysis.git
+cd Sentiment-Analysis
 pip install -r requirements.txt
 ```
 
 - **Local models:** install [Ollama](https://ollama.com), then `ollama pull phi3 llama3.1 qwen2`.
 - **Gemini:** needs an API key in a `.env` file, which is git-ignored.
 - The word, sector and tone parts run without any AI model.
+
+## Honest limits
+
+- **Word counts are not money.** A sector mentioned often is not necessarily the one that got the most funds.
+- **Tone and the t-test run on lines of text, not true paragraphs,** and the t-test treats every line as independent, which is a simplification.
+- **The 2020-21 sector chart counts substrings,** so short keywords like `ai` can match inside longer words. The later notebooks use whole-word matching.
+- **AI summaries can be wrong.** Check any figure against the speech before using it.
 
 > [!NOTE]
 > The speeches come from the official India Budget portal. The summaries are what the models made of the text, not financial advice.
