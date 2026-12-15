@@ -90,6 +90,7 @@ The same notebook runs on every year, so the results can be compared directly.
 
 | Budget | Folder |
 |---|---|
+| 2020-21 | [Budget Analysis 2020](Budget%20Analysis%202020) |
 | 2021-22 | [Budget Analysis 2021](Budget%20Analysis%202021) |
 | 2022-23 | [Budget Analysis 2022](Budget%20Analysis%202022) |
 | 2023-24 | [Budget Analysis 2023](Budget%20Analysis%202023) |
@@ -98,7 +99,7 @@ The same notebook runs on every year, so the results can be compared directly.
 | 2025-26 | [Budget Analysis 2025](Budget%20Analysis%202025) |
 | 2026-27 | [Budget Analysis 2026](Budget%20Analysis%202026) |
 
-Each folder has the notebook, the speech and, from 2022 onwards, its own README with that year's findings.
+Each folder has the notebook, the speech and its own README with that year's findings. The 2020-21 budget was added later, so the charts above cover 2021 to 2026 only.
 
 ## Run it
 
