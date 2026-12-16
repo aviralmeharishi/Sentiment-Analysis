@@ -1,11 +1,11 @@
 <div align="center">
 
-# 📊 Union Budget 2020-21: NLP & LLM Analysis
+# 📊 Union Budget 2020-21
 </div>
 
-- **Speech delivered by Finance Minister Nirmala Sitharaman on 1 February 2020**
-- **A full Budget presented under Article 112**
-- **This speech is the longest Budget Speech in Indian History Till now**
+- **Speech delivered by Finance Minister Nirmala Sitharaman on 1 February 2020.**
+- **A full Budget presented under Article 112.**
+- **This speech is the longest Budget Speech in Indian History Till now.**
 - **This was the last budget before COVID-19 Pandemic.**
 
 
