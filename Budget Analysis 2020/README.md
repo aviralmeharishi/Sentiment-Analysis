@@ -3,8 +3,8 @@
 # 📊 Union Budget 2020-21: NLP & LLM Analysis
 </div>
 
-**Speech delivered by Finance Minister Nirmala Sitharaman on 1 February 2020: a full Budget presented under Article 112**
-**This was the last budget before COVID-19 Pandemic.**
+- **Speech delivered by Finance Minister Nirmala Sitharaman on 1 February 2020: a full Budget presented under Article 112**
+- **This was the last budget before COVID-19 Pandemic.**
 
 
 
