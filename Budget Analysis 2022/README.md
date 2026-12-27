@@ -1,188 +1,54 @@
 <div align="center">
 
-# 🏛️ Indian Union Budget 2023-24 Analysis
+# 📊 Union Budget 2022-23: NLP & LLM Analysis
 
-### NLP · Sentiment Analysis · LLMs
-
-**What does the Budget Speech talk about, and in what tone?**
-
-![Python](https://img.shields.io/badge/Python-3.10+-3776AB?logo=python&logoColor=white)
-![NLP](https://img.shields.io/badge/NLP-NLTK%20%7C%20TextBlob-F7931E)
-![LLM](https://img.shields.io/badge/LLM-Ollama%20%7C%20Gemini-189AB4)
-![Tone](https://img.shields.io/badge/Overall%20tone-Neutral%20(0.032)-blue)
-![Status](https://img.shields.io/badge/Status-Complete-success)
+**Speech delivered by Finance Minister Nirmala Sitharaman on 1 February 2022: the "Amrit Kaal" budget introducing the Digital Rupee, Digital University and a major capital expenditure push.**
 
 </div>
 
 ---
 
-## 📑 Table of Contents
+## 🧾 The source
 
-1. [Problem Statement](#-problem-statement)
-2. [Dataset](#-dataset)
-3. [Project Workflow](#-project-workflow)
-4. [Text Analysis](#-text-analysis)
-5. [Sentiment Analysis](#-sentiment-analysis)
-6. [LLM Analysis](#-llm-analysis)
-7. [Key Takeaways](#-key-takeaways)
-8. [Notes & Next Steps](#-notes--next-steps)
-9. [How to Run](#-how-to-run)
-10. [Author](#-author)
+[`Budget_Speech_2022-23.pdf`](Budget_Speech_2022-23.pdf), the official speech from [indiabudget.gov.in](https://www.indiabudget.gov.in/). Extraction yields **917** lines (longer than 25 characters), with **926** entries scored for sentiment in the notebook. The notebook downloads it, so you don't have to.
 
----
+## ✨ What the analysis found
 
-## 🎯 Problem Statement
+**Most frequent words:** `capital` (33), `digital` (30), `development` (26), `investment` (25), `tax` (25), `infrastructure` (24), `customs` (22), `india` (22), `income` (21), `energy` (20).
 
-Use NLP and LLMs on the Budget Speech (delivered by Smt. Nirmala Sitharaman, 1 February 2023) to find:
+**Top word pairs:** `virtual digital` (8), `capital goods` (8), `actuals actuals` (8), `capital investment` (7), `climate action` (6), `amrit kaal` (6), `public investment` (6), `customs duty` (6), `productivity enhancement` (5), `energy transition` (5).
 
-- the most frequent words and word pairs,
-- how often each sector is mentioned,
-- the tone of the speech, and whether it differs between the two halves,
-- sector, revenue and expenditure summaries.
+**Sector focus** (mentions per 10,000 words, whole-word matches): **Technology & AI** (56 — highest of all eight budgets), **Startups & MSME** (40 — highest of all eight budgets), **Agriculture/Farmers** (34) and **Infrastructure** (34) lead, while Defence & Security (8) gets the least mentions. For the comparison across all eight budgets, see the [main README](../README.md).
 
----
+**Tone:**
 
-## 📦 Dataset
+| Measure | Value |
+|---|---|
+| Entries scored | **926** |
+| Average polarity (−1 to +1) | **+0.033** (mildly positive / neutral) |
+| Std dev (min / median / max) | 0.146 (−0.8 / 0.0 / 1.0) |
+| First half vs second half | **+0.037** vs **+0.029** |
+| t-test | t = 0.8102, p = 0.4180 |
 
-| Item | Detail |
-| :--- | :--- |
-| Source | [Budget Speech PDF, indiabudget.gov.in](https://www.indiabudget.gov.in/budget2023-24/doc/Budget_Speech.pdf) |
-| Extraction | `pypdf`, split by line, lines longer than 25 characters kept |
-| Text units | 1,307 lines extracted (1,246 scored for sentiment) |
+There is **no statistically significant drop** between the two halves (p = 0.42).
 
----
+📄 **Summary of sector announcements, revenue and spending:** [Summary.md](Summary.md)
 
-## 🔁 Project Workflow
+## 🛠️ What the notebook does
 
-```mermaid
-flowchart LR
-    A[Download PDF] --> B[Extract text]
-    B --> C[Cleaning<br/>stopwords, digits, punctuation]
-    C --> D[Word cloud, top words, bigrams]
-    D --> E[Sector mentions]
-    E --> F[Sentiment<br/>TextBlob]
-    F --> G[T-test<br/>first vs second half]
-    G --> H[LLM summaries<br/>Ollama, Gemini]
-```
+1. Extracts the text (`pypdf`) and cleans it: lowercase, no punctuation or digits, NLTK stopwords plus budget filler words.
+2. Builds a word cloud and finds the top words and word pairs (bigrams).
+3. Counts mentions of 10 sectors.
+4. Gives each line a TextBlob polarity score, plots the trend, and runs a two-sample t-test comparing the first half with the second.
+5. Asks Phi-3, Llama 3.1 and Qwen2 (locally through Ollama) and Gemini for a structured summary.
 
----
-
-## 🔍 Text Analysis
-
-### Word cloud
-
-<p align="center"><img src="images/wordcloud.png" width="85%" alt="Word cloud"></p>
-
-### Top 10 words
-
-| Word | Count | Word | Count |
-| :--- | ---: | :--- | ---: |
-| tax | 76 | india | 28 |
-| income | 53 | customs | 27 |
-| development | 36 | capital | 24 |
-| duty | 30 | shall | 23 |
-| infrastructure | 28 | sector | 21 |
-
-### Top word pairs
-
-<p align="center"><img src="images/top_bigrams.png" width="85%" alt="Top bigrams"></p>
-
-**customs duty** (15) leads, followed by *basic customs* and *income tax* (10 each).
-
-### Sector mentions
-
-<p align="center"><img src="images/sector_focus.png" width="85%" alt="Sector mentions"></p>
-
-> ⚠️ Keywords are counted as substrings, so `ai`, `port`, `tech` or `rail` also match inside other words. Treat these counts, especially **Technology & AI** and **Infrastructure**, as inflated.
-
----
-
-## 💬 Sentiment Analysis
-
-<p align="center"><img src="images/sentiment_trend.png" width="85%" alt="Sentiment trend"></p>
-
-| Metric | Value |
-| :--- | ---: |
-| Mean polarity | 0.032 (Neutral) |
-| Std deviation | 0.154 |
-| Median | 0.000 |
-| Range | -0.8 to 0.8 |
-| First half mean | 0.049 |
-| Second half mean | 0.014 |
-| T statistic | 4.017 |
-| P value | 0.0001 |
-
-📌 The difference between the two halves is statistically significant, though small in size.
-
----
-
-## 🤖 LLM Analysis
-
-| Model | Run through | Observation on saved output |
-| :--- | :--- | :--- |
-| `phi3` | Ollama (local) | Broad overview of tax and customs changes |
-| `llama3.1` | Ollama (local) | Covers mainly tax and customs proposals |
-| `qwen2` | Ollama (local) | Covers mainly tax and customs proposals |
-| `gemini-flash-lite-latest` | Google GenAI API | Returned the requested tables |
-
-### Highlights from the Gemini output (2023-24 BE)
-
-| Item | Value |
-| :--- | ---: |
-| Agriculture credit target | ₹20 lakh crore |
-| Railways capital outlay | ₹2.40 lakh crore |
-| Capital expenditure | ₹10 lakh crore |
-| MSME credit guarantee corpus | ₹9,000 crore |
-
-> These figures are model generated. Verify them against the official PDF before quoting.
-
----
-
-## 💡 Key Takeaways
-
-- Tax and income are the most frequent words.
-- The overall tone is neutral.
-- The first half is more positive than the second.
-- Gemini followed the requested structure; the local models did not.
-
----
-
-## 🧭 Notes & Next Steps
-
-- Count sector keywords with word boundaries (`\bai\b`).
-- Join lines into real paragraphs before sentiment scoring.
-- Add `would` and `shall` to the stopwords.
-- Chunk the speech for local models. A limited context window is the likely cause of their partial answers.
-
----
-
-## ⚙️ How to Run
+## 🚀 Run it
 
 ```bash
-pip install numpy pandas requests pypdf seaborn matplotlib nltk textblob wordcloud scipy python-docx python-dotenv google-genai groq ollama jupyter
-
-# for local models
-ollama pull phi3
-ollama pull llama3.1
-ollama pull qwen2
-
-jupyter notebook Budget_Analysis_2023-24.ipynb
+pip install -r ../requirements.txt
+ollama pull phi3 llama3.1 qwen2
 ```
 
-Add your own Gemini API key before running that cell.
+Put `GEMINI_API_KEY=...` in a `.env` file (it's git-ignored), then run [`Budget Analysis 2022-23.ipynb`](Budget%20Analysis%202022-23.ipynb).
 
-### Repository structure
-
-```
-.
-├── Budget_Analysis_2023-24.ipynb
-├── images/
-└── README.md
-```
-
----
-
-## 👤 Author
-
-**Aviral Meharishi**
-GitHub: [@aviralmeharishi](https://github.com/aviralmeharishi)
+See [Disclaimer.md](Disclaimer.md).
