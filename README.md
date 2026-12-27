@@ -16,8 +16,8 @@
 
 ## ⚡ The short version
 
-- 😐 **Every budget speech is mildly positive** (average tone between +0.03 and +0.06), written to sound confident but stay formal.
-- 📉 **In 4 of the 7 speeches with tone results, the second half is clearly cooler than the first**, and the cause looks like Part B: tax rules read as neutral text.
+- 😐 **Every budget speech is mildly positive** (average tone between +0.019 and +0.057), written to sound confident but stay formal. The first post-COVID budget (**2021-22**) has the coolest tone (+0.019).
+- 📉 **In 5 of the 8 speeches, the second half is clearly cooler than the first** (p < 0.05), and the cause looks like Part B: tax rules read as neutral text.
 - 🗳️ **The election-year Interim budget of 2024 is the one that does not cool down**, because it leaves the big tax changes for the full budget.
 - 🤖 **Four AI models summarised each speech**, so you can see where they agree and where the smaller ones drift.
 
@@ -40,7 +40,7 @@ Few people read the whole thing. This project lets code read all eight and pulls
 
 ---
 
-## Seven years at a glance
+## Eight budgets at a glance (2020–2026)
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="assets/sector_heatmap_dark.png"><img src="assets/sector_heatmap.png" alt="Sector mentions per 10,000 words in each budget speech" width="900"></picture></p>
 
@@ -48,12 +48,13 @@ Few people read the whole thing. This project lets code read all eight and pulls
 
 What stands out, with the context of each year:
 
-- **2021-22, the first budget after COVID:** infrastructure (48) and health (26) reach their highest scores in the seven years.
+- **2020-21 (longest speech, 2h 42m):** health & wellness hits its **8-budget peak (29)**, with education close behind (28).
+- **2021-22, the first budget after COVID:** infrastructure reaches its **8-budget peak (48)** and health stays high (26).
 - **2022-23:** technology and digital peaks (56) and startups/MSMEs rise to 40. This was the budget that announced the digital rupee and a Digital University.
 - **2024-25 Interim, the budget before the general election:** women (25) and youth (39) reach their highest scores, along with farmers (42).
 - **2024-25 Full:** youth and employment stays high (36).
 - **2025-26:** agriculture is back near the top (41).
-- **Health** falls from 26 in 2021-22 to single digits in 2024-25 and 2025-26.
+- **Health** falls from 29 (2020-21) and 26 (2021-22) to single digits in 2024-25 and 2025-26.
 
 These are word counts, not money. A sector mentioned often is not necessarily the one that got the most funds.
 
@@ -70,6 +71,7 @@ The second chart splits each speech in two. A long orange line means a big drop.
 | Budget | Lines scored | Average tone | First half | Second half | Second half cooler? |
 |---|---|---|---|---|---|
 | 2020-21 | 1,906 | +0.034 | 0.050 | 0.017 | Yes (p < 0.001) |
+| 2021-22 | 1,585 | +0.019 | 0.026 | 0.012 | Yes (p = 0.040) |
 | 2022-23 | 926 | +0.033 | 0.037 | 0.029 | No (p = 0.42) |
 | 2023-24 | 1,246 | +0.032 | 0.049 | 0.014 | Yes (p < 0.001) |
 | 2024-25 Interim | 567 | +0.055 | 0.050 | 0.060 | No (p = 0.46) |
@@ -77,7 +79,7 @@ The second chart splits each speech in two. A long orange line means a big drop.
 | 2025-26 | 1,301 | +0.039 | 0.051 | 0.028 | Yes (p = 0.004) |
 | 2026-27 | 424 | +0.057 | 0.070 | 0.045 | No (p = 0.08) |
 
-- **2021-22 is missing from this table** because its notebook was saved without outputs. Re-run it to fill the gap.
+- **2021-22** values were computed directly from `Budget_Speech_2021-22.pdf` using the notebook's exact stopwords and TextBlob pipeline (its notebook is saved without executed outputs).
 - **The drop is probably about content, not mood.** The second half is mostly Part B, and tax rules read as neutral text.
 - **The Interim budget does not drop**, which fits the same explanation, since interim budgets leave big tax changes for the full budget.
 - **Lines scored are not comparable across years.** The 2026-27 speech comes as a Word file, so it is split into real paragraphs, while the PDFs are split into lines.
@@ -127,7 +129,7 @@ The same notebook runs on every year, so the results can be compared directly.
 | 2025-26 | [Budget Analysis 2025](Budget%20Analysis%202025) |
 | 2026-27 | [Budget Analysis 2026](Budget%20Analysis%202026) |
 
-Each folder has the notebook, the speech and its own README with that year's findings. The 2020-21 budget was added later, so the charts above cover 2021 to 2026 only.
+Each folder has the notebook, the speech and its own README with that year's findings. All three comparison charts above now cover **all eight budgets (2020-21 to 2026-27)**.
 
 ## Run it
 
@@ -145,7 +147,7 @@ pip install -r requirements.txt
 
 - **Word counts are not money.** A sector mentioned often is not necessarily the one that got the most funds.
 - **Tone and the t-test run on lines of text, not true paragraphs,** and the t-test treats every line as independent, which is a simplification.
-- **The 2020-21 sector chart counts substrings,** so short keywords like `ai` can match inside longer words. The later notebooks use whole-word matching.
+- **The 2020-21 notebook's own sector chart counts substrings,** so short keywords like `ai` can match inside longer words. The **cross-year heatmap above** uses whole-word regex matching consistently across all eight budgets.
 - **AI summaries can be wrong.** Check any figure against the speech before using it.
 
 > [!NOTE]
