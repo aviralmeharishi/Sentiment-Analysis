@@ -18,9 +18,9 @@
 
 **Top word pairs:** `income tax` (30), `prime minister` (15), `customs duty` (15), `affordable housing` (10), `aspirational india` (8).
 
-**Sector focus:** Counts mentions across 10 sectors (plotted inside the notebook).
+**Sector focus** (recomputed on the PDF with whole-word regex matching per 10,000 words — **19,597** words — to match the other seven budgets): **Health & Wellness** (29 — highest of all eight budgets), **Education & Skills** (28), **Agriculture/Farmers** (24) and **Infrastructure** (24) lead, followed by **Startups & MSME** (23), **Technology & AI** (17), **Youth & Employment** (16), **Women / Nari Shakti** (10), **Railways & Transport** (10) and **Defence & Security** (2). See the 8-budget heatmap in the [main README](../README.md).
 
-> ⚠️ **Method note:** Unlike the 2021–2026 notebooks, the 2020-21 notebook counts sector keywords using **substring matching** (`str.count`), so short keywords like `ai`, `tech`, `rail`, or `port` can match inside longer words. The 2020-21 budget was also added later, so the cross-year charts in the [main README](../README.md) cover 2021 to 2026 only.
+> ⚠️ **Method note:** The cell inside `Budget Analysis 2020-21.ipynb` itself still uses **substring matching** (`str.count`), where short keywords like `ai`, `tech`, `rail`, or `port` can match inside longer words. The cross-year heatmap in the main README uses whole-word matching across all eight budgets.
 
 **Tone:**
 
