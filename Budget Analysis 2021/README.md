@@ -16,11 +16,18 @@
 
 **Most frequent words:** tax, infrastructure, duty, income, customs.
 
-**Sector focus** (mentions per 10,000 words, whole-word matches): **Infrastructure** (48), **Education & Skills** (30), **Agriculture/Farmers** (29) lead, while Women / Nari Shakti (4), Defence & Security (2) get the least attention. For the comparison across all seven years, see the [main README](../README.md).
+**Sector focus** (mentions per 10,000 words, whole-word matches): **Infrastructure** (48), **Education & Skills** (30), **Agriculture/Farmers** (29) lead, while Women / Nari Shakti (4), Defence & Security (2) get the least attention. For the comparison across all eight budgets, see the [main README](../README.md).
 
-**Tone:**
+**Tone** (computed from `Budget_Speech_2021-22.pdf` using the notebook's exact stopwords & TextBlob pipeline):
 
-Run the notebook to produce the paragraph-by-paragraph tone chart and the t-test.
+| Measure | Value |
+|---|---|
+| Entries scored | **1,585** |
+| Average polarity (−1 to +1) | **+0.019** (mildly positive — lowest of all 8 budgets) |
+| First half vs second half | **+0.026** vs **+0.012** |
+| t-test | t = 2.0600, p = 0.0396 |
+
+The second half is **significantly cooler** than the first (p < 0.05). The notebook itself is saved without executed outputs; re-run it to regenerate the inline charts.
 
 📄 **Summary of sector announcements, revenue and spending:** [Summary.md](Summary.md). This one is written straight from the speech text, so every number can be checked against the PDF.
 
