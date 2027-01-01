@@ -16,7 +16,7 @@
 
 **Most frequent words:** development, tax, people, growth, new, india.
 
-**Sector focus** (mentions per 10,000 words, whole-word matches): **Agriculture/Farmers** (42), **Youth & Employment** (39), **Infrastructure** (27) lead, while Health & Wellness (14), Defence & Security (2) get the least attention. For the comparison across all seven years, see the [main README](../README.md).
+**Sector focus** (mentions per 10,000 words, whole-word matches): **Agriculture/Farmers** (42), **Youth & Employment** (39), **Infrastructure** (27) lead, while Health & Wellness (14), Defence & Security (2) get the least attention. For the comparison across all eight budgets, see the [main README](../README.md).
 
 **Tone:**
 
@@ -29,6 +29,13 @@
 There's **no significant difference** between the two halves (p > 0.05). The tone stays steady through the speech.
 
 📄 **LLM summary of sector announcements, revenue and spending:** [Summary.md](Summary.md)
+
+
+## 📊 Charts
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/sector_focus_dark.png"><img src="images/sector_focus.png" width="92%" alt="Union Budget 2024-25 Interim sector focus vs 8-budget average"></picture></p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/tone_split_dark.png"><img src="images/tone_split.png" width="82%" alt="Union Budget 2024-25 Interim first half vs second half tone"></picture></p>
 
 ## 🛠️ What the notebook does
 
