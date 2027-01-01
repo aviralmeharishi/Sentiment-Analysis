@@ -36,6 +36,13 @@ The second half is **significantly cooler** than the first (p < 0.05). Like most
 
 📄 **Summary of sector announcements, revenue and spending:** [Summary.md](Summary.md) (generated with `gemini-2.5-flash` from the official speech text — verify any figure against the PDF before quoting).
 
+
+## 📊 Charts
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/sector_focus_dark.png"><img src="images/sector_focus.png" width="92%" alt="Union Budget 2020-21 sector focus vs 8-budget average"></picture></p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/tone_split_dark.png"><img src="images/tone_split.png" width="82%" alt="Union Budget 2020-21 first half vs second half tone"></picture></p>
+
 ## 🛠️ What the notebook does
 
 1. Extracts the text (`pypdf`) and cleans it: lowercase, no punctuation or digits, NLTK stopwords plus budget filler words.
