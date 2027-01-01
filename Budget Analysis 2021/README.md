@@ -31,6 +31,13 @@ The second half is **significantly cooler** than the first (p < 0.05). The noteb
 
 📄 **Summary of sector announcements, revenue and spending:** [Summary.md](Summary.md). This one is written straight from the speech text, so every number can be checked against the PDF.
 
+
+## 📊 Charts
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/sector_focus_dark.png"><img src="images/sector_focus.png" width="92%" alt="Union Budget 2021-22 sector focus vs 8-budget average"></picture></p>
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="images/tone_split_dark.png"><img src="images/tone_split.png" width="82%" alt="Union Budget 2021-22 first half vs second half tone"></picture></p>
+
 ## 🛠️ What the notebook does
 
 1. Extracts the text (`pypdf` / `python-docx`) and cleans it: lowercase, no punctuation or digits, NLTK stopwords plus budget filler words.
